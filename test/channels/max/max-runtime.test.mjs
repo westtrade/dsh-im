@@ -121,7 +121,7 @@ test('delivers each update once and persists the marker', async () => {
     await new Promise((resolve) => setTimeout(resolve, 50));
     assert.equal(fixture.accepted.length, 1);
     assert.equal(fixture.accepted[0].content, 'привет');
-    assert.deepEqual(fixture.accepted[0].replyTarget, { userId: 100 });
+    assert.deepEqual(fixture.accepted[0].replyTarget, { userId: 42 });
     assert.equal(state.cursor(), 12);
     const persisted = JSON.parse(await readFile(path, 'utf8'));
     assert.match(JSON.stringify(persisted), /12/);

@@ -43,14 +43,14 @@ function groupUpdate({ text = 'вопрос', mid = 'mid-2', markup = [], chatId
 test('normalizes a direct MAX dialog into a reply target', () => {
   const message = normalizeMaxUpdate(directUpdate(), { botId: BOT_ID, botUsername: BOT_USERNAME });
   assert.equal(message.kind, 'direct');
-  assert.equal(message.conversationId, 'user:100');
+  assert.equal(message.conversationId, 'user:42');
   assert.equal(message.messageId, 'mid-1');
   assert.equal(message.senderId, '42');
   assert.equal(message.senderName, 'Иван');
   assert.equal(message.content, 'привет');
   assert.equal(message.addressed, true);
-  assert.deepEqual(message.replyTarget, { userId: 100 });
-  assert.deepEqual(message.connectionTestTarget, { userId: 100 });
+  assert.deepEqual(message.replyTarget, { userId: 42 });
+  assert.deepEqual(message.connectionTestTarget, { userId: 42 });
   assert.equal(message.receivedAt, new Date(1_760_000_000_000).toISOString());
 });
 
@@ -115,8 +115,8 @@ test('bot_started becomes an addressed /start turn with a test target', () => {
   assert.equal(message.content, '/start');
   assert.equal(message.kind, 'direct');
   assert.equal(message.addressed, true);
-  assert.deepEqual(message.replyTarget, { userId: 100 });
-  assert.deepEqual(message.connectionTestTarget, { userId: 100 });
+  assert.deepEqual(message.replyTarget, { userId: 42 });
+  assert.deepEqual(message.connectionTestTarget, { userId: 42 });
 });
 
 test('ignores bot senders, its own echoes, empty text and unknown updates', () => {

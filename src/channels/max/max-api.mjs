@@ -134,11 +134,11 @@ export function normalizeMaxUpdate(update, { botId, botUsername } = {}) {
     const chatId = toId(update.chat_id);
     const senderId = toId(update.user?.user_id);
     if (chatId == null || senderId == null) return null;
-    const replyTarget = Object.freeze({ userId: chatId });
+    const replyTarget = Object.freeze({ userId: senderId });
     return Object.freeze({
       messageId: `started:${chatId}:${senderId}:${Number(update.timestamp) || 0}`,
       providerMessageId: null,
-      conversationId: `user:${chatId}`,
+      conversationId: `user:${senderId}`,
       kind: 'direct',
       senderId: String(senderId),
       senderName: senderDisplayName(update.user),
@@ -163,7 +163,7 @@ export function normalizeMaxUpdate(update, { botId, botUsername } = {}) {
   const recipient = message.recipient ?? {};
   const chatType = cleanString(recipient.chat_type);
   const direct = chatType === 'dialog';
-  const userId = toId(recipient.user_id) ?? senderId;
+  const userId = direct ? senderId : (toId(recipient.user_id) ?? senderId);
   const chatId = toId(recipient.chat_id);
   if (direct ? userId == null : chatId == null) return null;
   const conversationId = direct ? `user:${userId}` : `chat:${chatId}`;
