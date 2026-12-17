@@ -23,6 +23,9 @@ export const CHANNEL_CAPABILITIES = Object.freeze({
   // advertised here until it is actually wired.
   feishu: Object.freeze({ buttons: false, fileSend: false }),
   dingtalk: Object.freeze({ buttons: false, fileSend: false }),
+  // MAX bots answer with text and markdown only: no message buttons and no
+  // document attachment path through the API today.
+  max: Object.freeze({ buttons: false, fileSend: false }),
   // whatsapp, matrix, email, office, qq, wecom, wecom-app, weixin, imessage:
   // no native message buttons and no document attachment path today.
 });

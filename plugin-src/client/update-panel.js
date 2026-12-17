@@ -132,7 +132,7 @@ function ManualUpdateCommand({ command, disabled, sourceInstall, desktop }) {
     setCopyState('copying');
     try {
       const clipboard = globalThis.navigator?.clipboard;
-      if (typeof clipboard?.writeText !== 'function') throw new Error('Clipboard unavailable');
+      if (typeof clipboard?.writeText !== 'function') throw new Error(localizeText('Clipboard unavailable'));
       await clipboard.writeText(command);
       if (mounted.current) setCopyState('copied');
     } catch {

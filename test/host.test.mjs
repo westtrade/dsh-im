@@ -355,6 +355,7 @@ const CHANNELS = [
   ['imessage', 'applyIMessage'],
   ['email', 'applyEmail'],
   ['matrix', 'applyMatrix'],
+  ['max', 'applyMax'],
   ['office', 'applyOffice'],
 ];
 

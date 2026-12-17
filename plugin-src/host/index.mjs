@@ -13,6 +13,7 @@ import { apply as applyWhatsapp } from './channels/whatsapp/index.mjs';
 import { apply as applyIMessage } from './channels/imessage/index.mjs';
 import { apply as applyEmail } from './channels/email/index.mjs';
 import { apply as applyMatrix } from './channels/matrix/index.mjs';
+import { apply as applyMax } from './channels/max/index.mjs';
 import { installOutboundArtifactTool } from '../../src/channels/shared/semantic/artifact.mjs';
 import { installHostLanguage } from './host-language.mjs';
 import { installHostLanguageRpc } from './host-language-rpc.mjs';
@@ -80,7 +81,8 @@ export function createImHostPlugin(internals = {}) {
   const startWhatsapp = internals.applyWhatsapp ?? applyWhatsapp;
   const startIMessage = internals.applyIMessage ?? applyIMessage;
   const startEmail = internals.applyEmail ?? applyEmail;
-  const startMatrix = internals.applyMatrix ?? applyMatrix;
+    const startMatrix = internals.applyMatrix ?? applyMatrix;
+    const startMax = internals.applyMax ?? applyMax;
   const allChannels = [
     ['feishu', startFeishu],
     ['weixin', startWeixin],
@@ -95,6 +97,7 @@ export function createImHostPlugin(internals = {}) {
     ['imessage', startIMessage],
     ['email', startEmail],
     ['matrix', startMatrix],
+    ['max', startMax],
     ['office', startOffice],
   ];
   // A narrowed build (DSH_IM_CHANNELS / --channels) stubs every channel it drops

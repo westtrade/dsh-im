@@ -26,6 +26,7 @@ const CHANNELS = new Set([
   'imessage',
   'email',
   'matrix',
+  'max',
 ]);
 
 export function supportsDeliveryChannel(channel) {
@@ -145,6 +146,15 @@ function normalizeRoute(channel, kind, route) {
         throw invalidTarget('route.address must be a valid email address');
       }
       return { address: normalized.address.toLowerCase() };
+    }
+    case 'max': {
+      oneOf(kind, ['user', 'chat']);
+      const key = kind === 'user' ? 'userId' : 'chatId';
+      const normalized = routeWithStrings(route, [key]);
+      if (!/^\d{1,19}$/.test(normalized[key])) {
+        throw invalidTarget(`route.${key} must be a MAX numeric id`);
+      }
+      return normalized;
     }
     case 'matrix': {
       oneOf(kind, ['room', 'thread', 'dm']);

@@ -92,5 +92,6 @@ test('the stub plugin only intercepts dropped channel entries', async () => {
 
 test('the build log names what went in', () => {
   assert.equal(describeSelection(parseChannelSelection(undefined)), `channels: all ${CHANNEL_KEYS.length}`);
-  assert.match(describeSelection(parseChannelSelection('feishu')), /^channels: feishu \(stubbed: 13\)$/u);
+  // The stub count follows the registry, so adding a channel does not edit this test.
+  assert.equal(describeSelection(parseChannelSelection('feishu')), `channels: feishu (stubbed: ${CHANNEL_KEYS.length - 1})`);
 });

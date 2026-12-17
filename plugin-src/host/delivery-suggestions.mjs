@@ -13,6 +13,7 @@ const CHANNELS = new Set([
   'whatsapp',
   'imessage',
   'matrix',
+  'max',
 ]);
 
 function isRecord(value) {
@@ -141,6 +142,11 @@ export function deliverySuggestionFromConversationKey(channel, key) {
     }
     case 'matrix':
       return matrixSuggestion(key.replace(/^(direct|group):/, ''));
+    case 'max':
+      return simpleSuggestion(key, [
+        ['direct', 'user', 'userId'],
+        ['group', 'chat', 'chatId'],
+      ]);
     default:
       return null;
   }

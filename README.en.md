@@ -115,6 +115,7 @@ Connect IM bots to DeepSeek Harness by scanning a QR code, using an App Manifest
 | WhatsApp | Scan a QR code with mobile WhatsApp to link a device | WhatsApp Web responds only to self-chat by default. You can also allow selected contacts or everyone. Groups require a mention or a reply to a bot message, including for the linked account. LID (`@lid`) self-chats receive the full answer in new messages without typing indicators or previews. Other chats keep their read receipts and typing indicators, with progress and answers updated once per second. Failed edits fall back to a complete text reply. Long replies split automatically. |
 | iMessage | Sign in to iMessage in macOS Messages.app and grant the local permissions described in the [channel notes](docs/imessage.md) | Native macOS Messages.app transport for text DMs; no BlueBubbles or third-party gateway; one local iMessage identity per macOS user account |
 | Matrix (experimental) | Enter the homeserver URL plus an access token, or a user id with a password | CS API long polling; DMs are answered directly and rooms answer when the bot is @-mentioned, with thread replies, allowlisted HTML, edit-based streaming, and image/result-file delivery; includes experimental room-message encryption/decryption, subject to the limits below |
+| Max (experimental) | Create a chat bot at business.max.ru and copy its access token | Bot API long polling for text: DMs are answered directly and groups respond when the bot is @-mentioned; replies use Markdown. Images, files, and buttons are not supported yet |
 
 WhatsApp retains the identifiers of the latest 2,000 bot messages sent to groups, so replies to those messages still work after a restart. Replies to older messages outside that history, including unrecorded messages sent before upgrading, do not wake the bot; mention the bot or reply to one of its new messages instead.
 
@@ -392,8 +393,8 @@ Startup configuration validation failures also include `file`, `field`, and `iss
 
 - Registers one top-level **IM Bot** settings page containing the built-in IM channels and one AI Office Connector.
 - Maintains the Host, client, and runtime sources for the built-in channels and the Office Connector in this repository without external standalone plugins.
-- Follows the DeepSeek Harness language preference and switches the settings UI live between Chinese and English. Bot chat messages, command help, and the Telegram command menu follow the same interface language and switch live, with Chinese always as the fallback so untranslated text is sent verbatim.
-- Uses logos for WeChat, Feishu, DingTalk, WeCom, QQ, Slack, Telegram, Discord, WhatsApp, iMessage, Matrix, and AI Office navigation without enable/disable switches.
+- Follows the DeepSeek Harness language preference and switches the settings UI live between Chinese, English, and Russian. Bot chat messages, command help, and the Telegram command menu follow the same interface language and switch live, with a **ru → en → zh** fallback: a string missing from the Russian dictionary falls back to English, and text neither dictionary carries is sent verbatim in Chinese.
+- Uses logos for WeChat, Feishu, DingTalk, WeCom, QQ, Slack, Telegram, Discord, WhatsApp, iMessage, Matrix, Max, and AI Office navigation without enable/disable switches.
 - Keeps RPC endpoints, credentials, connection supervision, and session mappings isolated by IM channel; the Office Connector separately owns Device credentials, Job leases, approval waits, and concurrency limits.
 - Returns only QR codes, the public Slack Manifest, redacted status data, and access modes or allowlist identifiers explicitly saved for the current Telegram, WhatsApp, or Slack bot. Manually entered secrets and Tokens travel one way to the local Host; no RPC response returns App Secrets, `bot_token`, DingTalk `client_secret`, WeCom Secrets, QQ `app_secret`, Slack Bot/App Tokens, Telegram/Discord Bot Tokens, WhatsApp linked-device keys, Matrix access tokens and passwords, AI Office Device Tokens, or other raw user identifiers observed from platform messages.
 
@@ -452,7 +453,7 @@ For management HTTP 401 errors, sign in again using a valid launch link. HTTP 40
 
 ### Bot chat message language
 
-**Nothing to configure.** Bot chat messages, command help, and the Telegram command menu follow the DeepSeek Harness interface language. Set DSH to English in **Settings → General → Language** and the bot answers in English — the change applies live, with no Host restart and no bot reconnect.
+**Nothing to configure.** Bot chat messages, command help, and the Telegram command menu follow the DeepSeek Harness interface language. Set DSH to English or Russian in **Settings → General → Language** and the bot answers in English or Russian — the change applies live, with no Host restart and no bot reconnect.
 
 The language is resolved from the first of these that names one:
 
@@ -460,13 +461,13 @@ The language is resolved from the first of these that names one:
 2. The explicit selection in DSH's **Language** row, read from the Host user-settings document. This is what "DSH is set to English" means, and it applies to every channel.
 3. The interface language the settings page is actually rendered in. DSH stores no preference when the language came from the browser's language list, so dsh-im mirrors the effective language to the Host and keeps it in `~/.dsh/integrations/dsh-im/interface-language.json`. That way bots keep answering in your language after a Host restart, before any browser has connected.
 
-Chinese is always the fallback language — any text missing from the English dictionary is sent verbatim in Chinese, so this never changes the behavior of existing Chinese users.
+Russian falls back **ru → en → zh**: a string missing from the Russian dictionary is taken from the English one, and text neither dictionary carries is sent verbatim in Chinese, so this never changes the behavior of existing Chinese users.
 
 Bot messages switch from the next message onward. The Telegram command menu is re-sent to Telegram right away, but **Telegram clients cache the `/` menu**, so your own app can keep showing the previous language for a while even though Telegram already holds the new one. Reopening the app refreshes it, and `getMyCommands` always shows what was actually stored.
 
 One Telegram label is outside a bot's control and does not follow this setting: the blue **Menu** button beside the input box. dsh-im sets it to `MenuButtonCommands`, which the Bot API defines with no text field, so Telegram renders that label in the *reader's own app language*. Only `MenuButtonWebApp` carries text, and it requires a Web App URL.
 
-To pin one language regardless of who is reading the interface, set `language` in the plugin config (also accepts `en-US` or `english`), or set the `DSH_IM_LANGUAGE=en` environment variable:
+To pin one language regardless of who is reading the interface, set `language` in the plugin config (also accepts `en-US`, `english`, `ru-RU`, or `russian`), or set the `DSH_IM_LANGUAGE=ru` environment variable:
 
 ```yaml
 - id: xmanrui-dsh-im

@@ -2,7 +2,7 @@ import { parseSessionChannelTitle, SESSION_CHANNEL_PROJECTION } from '../../src/
 import {
   WeixinLogoGlyph, FeishuLogoGlyph, DingtalkLogoGlyph, WecomLogoGlyph, QqLogoGlyph,
   SlackLogoGlyph, TelegramLogoGlyph, DiscordLogoGlyph, WhatsappLogoGlyph, OfficeLogoGlyph,
-  IMessageLogoGlyph, MatrixLogoGlyph,
+  IMessageLogoGlyph, MatrixLogoGlyph, MaxLogoGlyph,
 } from './channel-logos.js';
 
 const GLYPHS = Object.freeze({
@@ -17,6 +17,7 @@ const GLYPHS = Object.freeze({
   whatsapp: [WhatsappLogoGlyph, '#25d366'],
   imessage: [IMessageLogoGlyph, '#3478f6'],
   matrix: [MatrixLogoGlyph, '#1a8f6f'],
+  max: [MaxLogoGlyph, '#6c4bf4'],
   office: [OfficeLogoGlyph, '#f97316'],
 });
 const CHANNEL_ATTR = 'data-dsh-im-session-channel';

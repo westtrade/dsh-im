@@ -19,6 +19,7 @@ const CHANNEL_LABELS = Object.freeze({
   discord: 'Discord',
   line: 'LINE',
   qq: 'QQ',
+  max: 'Max',
 });
 
 const styles = Object.freeze({

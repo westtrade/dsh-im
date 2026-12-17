@@ -1,6 +1,6 @@
 import { t } from './i18n.mjs';
 
-const TEXT_CHANNELS = Object.freeze(['telegram', 'slack', 'discord', 'whatsapp', 'matrix']);
+const TEXT_CHANNELS = Object.freeze(['telegram', 'slack', 'discord', 'whatsapp', 'matrix', 'max']);
 
 function defineCatalogCommand(name, description, help, { aliases = [], ...options } = {}) {
   return Object.freeze({

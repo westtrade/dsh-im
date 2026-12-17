@@ -166,6 +166,25 @@ export function MatrixLogoGlyph({ size } = {}) {
   }));
 }
 
+export function MaxLogoGlyph({ size } = {}) {
+  return h('svg', {
+    ...dimensions(size),
+    viewBox: '0 0 24 24',
+    focusable: 'false',
+    'aria-hidden': 'true',
+    'data-im-channel-logo': 'max',
+  },
+  h('path', {
+    fill: 'currentColor',
+    d: 'M12 1.6c2.2 0 4.02 1.5 4.02 3.62 0 .5-.1.98-.28 1.42a6.63 6.63 0 0 1 3.9 1.6 4.02 4.02 0 0 1 .4 5.62 4.02 4.02 0 0 1-4.6 5.1 6.6 6.6 0 0 1-5.44 2.6 6.6 6.6 0 0 1-5.44-2.6 4.02 4.02 0 0 1-4.6-5.1 4.02 4.02 0 0 1 .4-5.62 6.63 6.63 0 0 1 3.9-1.6c-.18-.44-.28-.92-.28-1.42C4.06 3.1 5.88 1.6 8.08 1.6c1.44 0 2.72.7 3.48 1.78a4.3 4.3 0 0 1 .44-.02Z',
+  }),
+  h('path', {
+    fill: 'var(--maxc-logo-mark, #fff)',
+    d: 'M7.1 8.6h2.6l2.3 3.5 2.3-3.5h2.6v7.2h-2.5v-3.6L12 15.4l-2.4-3.2v3.6H7.1Z',
+    opacity: '0.9',
+  }));
+}
+
 export function OfficeLogoGlyph({ size } = {}) {
   return h('svg', {
     ...dimensions(size),
